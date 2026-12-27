@@ -1,0 +1,825 @@
+year,exporter,importer,thousand_60kg_bags
+2024,Brazil,United States,7548
+2024,Brazil,Germany,7361
+2024,Brazil,Belgium,4331
+2024,Colombia,United States,4241
+2024,Brazil,Italy,3898
+2024,Vietnam,Germany,3083
+2024,Brazil,Japan,2257
+2024,Vietnam,Italy,2213
+2024,Uganda,Italy,1654
+2024,Vietnam,Japan,1613
+2024,Brazil,Spain,1569
+2024,Vietnam,Spain,1561
+2024,Vietnam,United States,1532
+2024,Honduras,United States,1525
+2024,Brazil,Turkey,1344
+2024,Brazil,Netherlands,1319
+2024,Guatemala,United States,1319
+2024,Brazil,Mexico,1264
+2024,Germany,Poland,1138
+2024,Peru,United States,1086
+2024,India,Italy,1047
+2024,Brazil,United Kingdom,1043
+2024,Brazil,Russia,1033
+2024,Ethiopia,Saudi Arabia,1006
+2024,Brazil,South Korea,971
+2024,Brazil,China,941
+2024,Uganda,Germany,917
+2024,Honduras,Germany,913
+2024,Brazil,Canada,901
+2024,Colombia,Canada,861
+2024,Nicaragua,United States,858
+2024,Colombia,Belgium,856
+2024,Ethiopia,Germany,854
+2024,Brazil,Switzerland,843
+2024,Mexico,United States,814
+2024,Colombia,Germany,785
+2024,Peru,Germany,740
+2024,Indonesia,United States,714
+2024,Brazil,France,701
+2024,Brazil,Sweden,700
+2024,India,Germany,687
+2024,Vietnam,Philippines,676
+2024,Côte d'Ivoire,Algeria,663
+2024,Belgium,France,653
+2024,Vietnam,Thailand,612
+2024,Vietnam,Indonesia,594
+2024,Brazil,Greece,589
+2024,Brazil,Vietnam,583
+2024,Colombia,Japan,561
+2024,Colombia,Switzerland,527
+2024,Indonesia,Egypt,525
+2024,Vietnam,Netherlands,512
+2024,Vietnam,Malaysia,506
+2024,Colombia,China,497
+2024,Honduras,Belgium,480
+2024,Indonesia,Malaysia,476
+2024,Brazil,Slovenia,473
+2024,Vietnam,Poland,472
+2024,Vietnam,South Korea,463
+2024,Colombia,South Korea,457
+2024,Uganda,India,451
+2024,Brazil,Australia,449
+2024,Peru,Belgium,443
+2024,Brazil,Colombia,419
+2024,Vietnam,United Kingdom,412
+2024,Costa Rica,United States,412
+2024,Nicaragua,Belgium,409
+2024,Brazil,Lebanon,403
+2024,Vietnam,France,402
+2024,Ethiopia,United States,401
+2024,Vietnam,China,391
+2024,Brazil,Finland,387
+2024,Brazil,Argentina,370
+2024,Guatemala,Canada,357
+2024,Indonesia,Russia,353
+2024,Ethiopia,Japan,348
+2024,Ethiopia,South Korea,328
+2024,Indonesia,Belgium,320
+2024,Guatemala,Japan,306
+2024,Brazil,United Arab Emirates,305
+2024,Uganda,Spain,304
+2024,Brazil,Jordan,302
+2024,Uganda,Sudan,300
+2024,Peru,Canada,299
+2024,Uganda,United States,297
+2024,Vietnam,Switzerland,295
+2024,Indonesia,Vietnam,286
+2024,Costa Rica,Belgium,285
+2024,Uganda,Morocco,281
+2024,Guatemala,Belgium,281
+2024,Indonesia,Germany,273
+2024,Ethiopia,China,271
+2024,Vietnam,India,270
+2024,Indonesia,Japan,269
+2024,Honduras,Italy,265
+2024,Brazil,Malaysia,260
+2024,Brazil,Poland,259
+2024,Germany,Spain,256
+2024,Laos,Thailand,251
+2024,Vietnam,Belgium,251
+2024,Brazil,Serbia,244
+2024,Uganda,Belgium,244
+2024,Tanzania,Italy,242
+2024,India,Switzerland,240
+2024,Colombia,Spain,237
+2024,Vietnam,Australia,236
+2024,Brazil,India,235
+2024,India,United Arab Emirates,231
+2024,Vietnam,Portugal,229
+2024,Belgium,Spain,227
+2024,Belgium,Netherlands,226
+2024,Papua New Guinea,Germany,224
+2024,Honduras,Canada,220
+2024,India,Belgium,219
+2024,Brazil,Taiwan,218
+2024,Brazil,Bosnia and Herzegovina,218
+2024,Uganda,Netherlands,216
+2024,Brazil,South Africa,215
+2024,Brazil,Tunisia,214
+2024,Ethiopia,France,209
+2024,India,Libya,206
+2024,Peru,Colombia,206
+2024,El Salvador,United States,205
+2024,Vietnam,Egypt,205
+2024,Costa Rica,Switzerland,203
+2024,Brazil,Indonesia,202
+2024,Tanzania,Japan,199
+2024,Vietnam,Tunisia,198
+2024,Brazil,Norway,195
+2024,Colombia,Netherlands,192
+2024,Colombia,Italy,189
+2024,Colombia,Australia,188
+2024,Papua New Guinea,United States,188
+2024,Germany,Czechia,185
+2024,Brazil,Algeria,184
+2024,Brazil,Saudi Arabia,183
+2024,Colombia,United Kingdom,182
+2024,Brazil,Chile,182
+2024,Brazil,Estonia,175
+2024,Slovenia,Croatia,174
+2024,Tanzania,Germany,173
+2024,Brazil,Portugal,171
+2024,Belgium,Germany,168
+2024,Indonesia,India,166
+2024,Guatemala,Switzerland,164
+2024,Kenya,United States,164
+2024,Guatemala,Italy,162
+2024,Indonesia,Philippines,161
+2024,Brazil,Syria,160
+2024,Ethiopia,Italy,160
+2024,Germany,Italy,156
+2024,Colombia,Finland,154
+2024,Brazil,Ecuador,153
+2024,Honduras,Sweden,153
+2024,Nicaragua,Switzerland,152
+2024,Uganda,Algeria,151
+2024,Vietnam,Bulgaria,150
+2024,Hungary,Luxembourg,148
+2024,Uganda,Portugal,148
+2024,Peru,Mexico,147
+2024,Indonesia,Thailand,146
+2024,Honduras,Netherlands,146
+2024,Côte d'Ivoire,Spain,144
+2024,Brazil,Israel,143
+2024,Vietnam,Morocco,142
+2024,Indonesia,Georgia,142
+2024,Honduras,United Kingdom,139
+2024,Guatemala,South Korea,137
+2024,Uganda,Russia,136
+2024,Peru,Sweden,136
+2024,Kenya,Germany,136
+2024,Germany,Netherlands,132
+2024,Brazil,Egypt,130
+2024,United States,Canada,130
+2024,Netherlands,Germany,130
+2024,Papua New Guinea,Australia,129
+2024,Brazil,Libya,129
+2024,Indonesia,China,129
+2024,Kenya,Belgium,128
+2024,Guatemala,Germany,127
+2024,Spain,Germany,126
+2024,Ethiopia,Switzerland,124
+2024,Indonesia,Italy,124
+2024,China,Germany,124
+2024,Uganda,China,123
+2024,Indonesia,Spain,121
+2024,Peru,United Kingdom,121
+2024,Nicaragua,Germany,117
+2024,Germany,Sweden,117
+2024,Mexico,Belgium,117
+2024,Brazil,Denmark,117
+2024,Indonesia,Armenia,115
+2024,Tanzania,United States,115
+2024,Indonesia,Algeria,114
+2024,Honduras,Japan,113
+2024,Mexico,Germany,112
+2024,Colombia,Norway,112
+2024,Honduras,France,110
+2024,Colombia,Saudi Arabia,110
+2024,India,Kuwait,110
+2024,Peru,Italy,109
+2024,Peru,Netherlands,106
+2024,Vietnam,Canada,103
+2024,Ethiopia,Taiwan,102
+2024,Uganda,United Arab Emirates,101
+2024,Honduras,South Korea,99
+2024,India,Netherlands,99
+2024,Honduras,Switzerland,99
+2024,United Kingdom,Germany,97
+2024,India,Egypt,97
+2024,Colombia,Israel,97
+2024,India,Jordan,96
+2024,Canada,United States,95
+2024,Germany,Russia,94
+2024,Peru,Japan,94
+2024,Estonia,Russia,94
+2024,Germany,Austria,93
+2024,Brazil,Morocco,93
+2024,Colombia,France,92
+2024,Colombia,Mexico,92
+2024,Uganda,Slovenia,90
+2024,India,Spain,90
+2024,Indonesia,Morocco,89
+2024,Colombia,Malaysia,88
+2024,Peru,Switzerland,88
+2024,Netherlands,Russia,88
+2024,India,South Korea,86
+2024,Peru,South Korea,86
+2024,China,Netherlands,85
+2024,Mexico,Switzerland,85
+2024,Colombia,Ecuador,85
+2024,Brazil,Romania,84
+2024,Indonesia,Netherlands,83
+2024,Germany,Ukraine,83
+2024,India,Australia,83
+2024,Belgium,Italy,83
+2024,Brazil,Austria,83
+2024,Nicaragua,Canada,82
+2024,India,Saudi Arabia,81
+2024,United Kingdom,France,81
+2024,Honduras,Australia,79
+2024,Ethiopia,Australia,79
+2024,Colombia,Taiwan,79
+2024,Uganda,Vietnam,77
+2024,Germany,France,76
+2024,Uganda,Japan,74
+2024,Vietnam,Ukraine,74
+2024,Colombia,Sweden,72
+2024,Nicaragua,Italy,72
+2024,Indonesia,Singapore,72
+2024,Indonesia,Australia,70
+2024,Papua New Guinea,Italy,70
+2024,India,Russia,69
+2024,Indonesia,Canada,69
+2024,Guinea,Morocco,68
+2024,Mexico,France,68
+2024,Ethiopia,Belgium,67
+2024,Brazil,Bulgaria,67
+2024,Peru,Spain,66
+2024,Honduras,Finland,65
+2024,Kenya,Sweden,64
+2024,India,Portugal,64
+2024,Nicaragua,Costa Rica,64
+2024,Tanzania,Belgium,63
+2024,Côte d'Ivoire,Belgium,63
+2024,Germany,United States,62
+2024,Peru,France,62
+2024,Brazil,Montenegro,61
+2024,Nicaragua,Sweden,61
+2024,Guatemala,Taiwan,61
+2024,China,United States,60
+2024,Costa Rica,Germany,60
+2024,Brazil,North Macedonia,60
+2024,Indonesia,United Kingdom,60
+2024,Kenya,Switzerland,60
+2024,Spain,Portugal,59
+2024,Honduras,Spain,59
+2024,Ethiopia,Egypt,59
+2024,Brazil,New Zealand,59
+2024,Indonesia,Switzerland,57
+2024,Indonesia,Taiwan,57
+2024,Mexico,Canada,57
+2024,Uganda,Switzerland,56
+2024,Honduras,Mexico,56
+2024,El Salvador,Belgium,56
+2024,Brazil,Dominican Republic,55
+2024,Malta,Poland,55
+2024,Germany,Belgium,55
+2024,China,Vietnam,54
+2024,Ethiopia,Canada,54
+2024,India,Greece,54
+2024,Tanzania,France,54
+2024,Colombia,Turkey,54
+2024,Indonesia,United Arab Emirates,54
+2024,Ethiopia,Morocco,53
+2024,Spain,United Kingdom,53
+2024,China,France,53
+2024,Zambia,Germany,53
+2024,Uganda,Poland,53
+2024,Ethiopia,Poland,53
+2024,China,Russia,52
+2024,Tanzania,Morocco,52
+2024,Colombia,Vietnam,51
+2024,Tanzania,China,50
+2024,Uganda,Greece,50
+2024,Indonesia,France,50
+2024,Honduras,China,50
+2024,Netherlands,Ukraine,50
+2024,United Kingdom,Belgium,50
+2024,Côte d'Ivoire,Italy,50
+2024,Ethiopia,United Kingdom,49
+2024,India,Bosnia and Herzegovina,49
+2024,Vietnam,Dominican Republic,49
+2024,Rwanda,United States,49
+2024,Madagascar,Egypt,49
+2024,Vietnam,Greece,49
+2024,Brazil,Latvia,49
+2024,Belgium,Sweden,48
+2024,India,United States,48
+2024,Guatemala,Netherlands,48
+2024,Netherlands,Belarus,47
+2024,Kenya,South Korea,46
+2024,Colombia,Greece,45
+2024,Brazil,Ireland,45
+2024,Vietnam,Austria,44
+2024,Honduras,India,44
+2024,Uganda,Kenya,44
+2024,Uganda,Israel,43
+2024,India,United Kingdom,42
+2024,India,France,41
+2024,Peru,Australia,41
+2024,Mexico,Italy,40
+2024,Honduras,Costa Rica,40
+2024,Colombia,United Arab Emirates,39
+2024,Germany,Hungary,39
+2024,Tanzania,Netherlands,39
+2024,Colombia,Poland,38
+2024,Venezuela,United States,38
+2024,Ethiopia,Ukraine,38
+2024,Uganda,Egypt,38
+2024,Colombia,Romania,37
+2024,Cameroon,Portugal,37
+2024,Guatemala,China,37
+2024,Rwanda,Germany,37
+2024,Brazil,Lithuania,37
+2024,China,United Kingdom,37
+2024,Cameroon,Italy,37
+2024,Vietnam,Armenia,36
+2024,Rwanda,Sweden,36
+2024,Honduras,Portugal,36
+2024,Uganda,Bulgaria,36
+2024,Ethiopia,Spain,36
+2024,Germany,Romania,36
+2024,Madagascar,Morocco,35
+2024,Brazil,Ukraine,35
+2024,India,Ukraine,35
+2024,India,Algeria,35
+2024,El Salvador,Italy,34
+2024,France,Spain,34
+2024,Hungary,Belgium,34
+2024,Turkey,Syria,34
+2024,Kenya,Netherlands,34
+2024,Uganda,United Kingdom,34
+2024,Colombia,Portugal,34
+2024,Vietnam,Serbia,34
+2024,Colombia,New Zealand,34
+2024,United Kingdom,Netherlands,33
+2024,Costa Rica,South Korea,33
+2024,Guatemala,United Kingdom,33
+2024,India,Bulgaria,33
+2024,Nicaragua,Australia,32
+2024,Netherlands,Spain,32
+2024,Nicaragua,United Arab Emirates,32
+2024,Uganda,Tunisia,32
+2024,Guatemala,France,32
+2024,India,Albania,32
+2024,Papua New Guinea,Indonesia,32
+2024,Ethiopia,Turkey,31
+2024,India,Poland,31
+2024,Indonesia,South Korea,31
+2024,Nicaragua,United Kingdom,31
+2024,Guatemala,Australia,31
+2024,Brazil,Uruguay,30
+2024,Papua New Guinea,Malaysia,30
+2024,Germany,Denmark,30
+2024,Vietnam,Romania,30
+2024,Zambia,India,30
+2024,Madagascar,Belgium,30
+2024,DR Congo,Italy,30
+2024,Nicaragua,Panama,30
+2024,Brazil,Albania,29
+2024,Spain,France,29
+2024,Papua New Guinea,France,29
+2024,Guatemala,Norway,29
+2024,Spain,Belgium,29
+2024,Sweden,Latvia,28
+2024,Tanzania,India,28
+2024,India,Vietnam,28
+2024,Costa Rica,Japan,28
+2024,Mexico,Czechia,28
+2024,Peru,Russia,28
+2024,China,Switzerland,28
+2024,Colombia,Jordan,28
+2024,Guatemala,Turkey,28
+2024,Brazil,Cuba,28
+2024,Uganda,Sweden,28
+2024,Netherlands,Poland,27
+2024,Guinea,France,27
+2024,Nicaragua,Jordan,27
+2024,Indonesia,Bulgaria,27
+2024,Nicaragua,Taiwan,27
+2024,Vietnam,Taiwan,27
+2024,India,Israel,26
+2024,Laos,Japan,26
+2024,Italy,Austria,26
+2024,Nicaragua,Japan,26
+2024,Italy,Croatia,26
+2024,Papua New Guinea,Belgium,26
+2024,Brazil,Hong Kong,26
+2024,India,Morocco,26
+2024,India,Turkey,26
+2024,Colombia,Argentina,26
+2024,Colombia,Denmark,26
+2024,Uganda,South Korea,26
+2024,Kenya,Australia,26
+2024,Costa Rica,Italy,26
+2024,Tanzania,Portugal,25
+2024,Brazil,Singapore,25
+2024,Guatemala,Spain,25
+2024,Congo,Italy,25
+2024,Peru,Dominican Republic,25
+2024,Germany,Vietnam,25
+2024,India,Slovenia,25
+2024,Honduras,Greece,25
+2024,Germany,Norway,24
+2024,Rwanda,Italy,24
+2024,Kenya,Finland,24
+2024,Togo,Italy,24
+2024,Ethiopia,Kuwait,24
+2024,Papua New Guinea,China,24
+2024,Belgium,Romania,24
+2024,Colombia,Slovenia,24
+2024,Peru,Portugal,23
+2024,Peru,Greece,23
+2024,Ethiopia,South Africa,23
+2024,Saudi Arabia,Jordan,23
+2024,Kenya,India,23
+2024,Papua New Guinea,Japan,23
+2024,Indonesia,Iran,23
+2024,Uganda,Romania,23
+2024,Costa Rica,Finland,23
+2024,Vietnam,Denmark,23
+2024,Hungary,Netherlands,22
+2024,China,Belgium,22
+2024,Congo,Germany,22
+2024,Spain,Italy,22
+2024,Nicaragua,Finland,22
+2024,Vietnam,Sweden,22
+2024,Singapore,Israel,21
+2024,Nicaragua,France,21
+2024,Nicaragua,Spain,21
+2024,Côte d'Ivoire,Morocco,21
+2024,Vietnam,New Zealand,21
+2024,Switzerland,Belgium,21
+2024,Côte d'Ivoire,France,21
+2024,Kenya,United Kingdom,21
+2024,Costa Rica,Israel,21
+2024,Uganda,Australia,21
+2024,France,Belgium,21
+2024,Guatemala,Finland,21
+2024,Timor-Leste,Indonesia,20
+2024,Uganda,South Africa,20
+2024,China,Saudi Arabia,20
+2024,Brazil,Croatia,20
+2024,France,Germany,20
+2024,Tanzania,Israel,20
+2024,Honduras,Ecuador,20
+2024,Italy,Greece,20
+2024,Spain,Greece,20
+2024,Brazil,Panama,20
+2024,Guinea,Italy,20
+2024,El Salvador,Germany,20
+2024,Peru,China,20
+2024,Kenya,Norway,20
+2024,Netherlands,Belgium,19
+2024,Portugal,Spain,19
+2024,Ethiopia,Netherlands,19
+2024,Uganda,France,19
+2024,Germany,Australia,19
+2024,Kenya,Canada,19
+2024,Ethiopia,Slovakia,19
+2024,El Salvador,Japan,19
+2024,Papua New Guinea,Netherlands,19
+2024,United Kingdom,Spain,19
+2024,Tanzania,Algeria,19
+2024,Ethiopia,Sweden,19
+2024,Burundi,Finland,19
+2024,Honduras,New Zealand,19
+2024,United States,Mexico,19
+2024,Honduras,Vietnam,19
+2024,Tanzania,South Africa,18
+2024,Netherlands,Romania,18
+2024,Guatemala,Malaysia,18
+2024,El Salvador,Saudi Arabia,18
+2024,Kenya,China,18
+2024,Belgium,Hungary,18
+2024,El Salvador,Switzerland,18
+2024,Slovenia,Italy,18
+2024,Brazil,Cyprus,18
+2024,Costa Rica,China,17
+2024,Guinea,India,17
+2024,Vietnam,Albania,17
+2024,Uganda,Madagascar,17
+2024,Italy,France,17
+2024,Sierra Leone,Switzerland,17
+2024,Indonesia,Tunisia,17
+2024,Indonesia,Portugal,17
+2024,Cameroon,France,17
+2024,Germany,Greece,17
+2024,Costa Rica,Australia,17
+2024,Costa Rica,United Kingdom,16
+2024,Zambia,United States,16
+2024,Togo,Morocco,16
+2024,El Salvador,United Kingdom,16
+2024,Uganda,Finland,16
+2024,Tanzania,Spain,16
+2024,Germany,Tunisia,16
+2024,Papua New Guinea,New Zealand,16
+2024,Kenya,France,16
+2024,Peru,India,16
+2024,Colombia,India,16
+2024,Italy,Germany,16
+2024,Vietnam,Cambodia,16
+2024,Ethiopia,Greece,16
+2024,Rwanda,Finland,16
+2024,Kenya,Jordan,16
+2024,Nicaragua,Netherlands,16
+2024,Guatemala,Greece,15
+2024,Peru,Bulgaria,15
+2024,Kenya,Poland,15
+2024,Vietnam,South Africa,15
+2024,Tanzania,Australia,15
+2024,Ethiopia,Qatar,15
+2024,Brazil,Oman,15
+2024,India,Canada,15
+2024,Honduras,Russia,15
+2024,Peru,New Zealand,15
+2024,Poland,Lithuania,15
+2024,Burkina Faso,Senegal,15
+2024,El Salvador,Australia,15
+2024,Peru,Denmark,15
+2024,United Kingdom,Italy,15
+2024,Burundi,Belgium,14
+2024,Uganda,Turkey,14
+2024,Germany,Slovakia,14
+2024,Bolivia,United States,14
+2024,Congo,Switzerland,14
+2024,Costa Rica,Panama,14
+2024,Mexico,Australia,14
+2024,Honduras,Bulgaria,14
+2024,Rwanda,India,14
+2024,Singapore,Malaysia,14
+2024,Colombia,Hong Kong,14
+2024,DR Congo,Germany,14
+2024,Vietnam,Slovenia,14
+2024,Uganda,Lebanon,14
+2024,Venezuela,Germany,14
+2024,Colombia,Russia,14
+2024,Netherlands,Italy,14
+2024,Costa Rica,Canada,14
+2024,Rwanda,United Kingdom,13
+2024,Peru,Norway,13
+2024,Belgium,United States,13
+2024,Colombia,Ireland,13
+2024,Uganda,Estonia,13
+2024,Kenya,Japan,13
+2024,Côte d'Ivoire,Portugal,13
+2024,Tanzania,Poland,13
+2024,Colombia,South Africa,13
+2024,Timor-Leste,United States,13
+2024,Ethiopia,Malaysia,13
+2024,Rwanda,Netherlands,13
+2024,Italy,Romania,13
+2024,Honduras,Poland,13
+2024,Côte d'Ivoire,Tunisia,13
+2024,China,Italy,13
+2024,Germany,Lithuania,12
+2024,Denmark,Poland,12
+2024,India,Iran,12
+2024,Rwanda,China,12
+2024,India,Sweden,12
+2024,Vietnam,Singapore,12
+2024,India,Armenia,12
+2024,Uganda,Canada,12
+2024,Mexico,Japan,12
+2024,Netherlands,Hungary,12
+2024,China,Sweden,12
+2024,Papua New Guinea,South Korea,12
+2024,Rwanda,Belgium,12
+2024,Costa Rica,Greece,12
+2024,Netherlands,Sweden,12
+2024,Burundi,Germany,11
+2024,Cameroon,Morocco,11
+2024,Slovenia,Ukraine,11
+2024,Mexico,Sweden,11
+2024,Indonesia,Hong Kong,11
+2024,Tanzania,Canada,11
+2024,Uganda,Saudi Arabia,11
+2024,Tanzania,South Korea,11
+2024,India,Burkina Faso,11
+2024,Timor-Leste,Portugal,11
+2024,Brazil,Paraguay,11
+2024,Sierra Leone,Morocco,11
+2024,Germany,Serbia,11
+2024,Colombia,Estonia,11
+2024,Costa Rica,Saudi Arabia,11
+2024,China,Malaysia,11
+2024,Madagascar,Algeria,11
+2024,Mexico,Finland,11
+2024,Armenia,Russia,10
+2024,Poland,Ukraine,10
+2024,Mexico,Netherlands,10
+2024,Tanzania,Switzerland,10
+2024,Peru,Ireland,10
+2024,Guatemala,South Africa,10
+2024,Turkey,Egypt,10
+2024,Colombia,Singapore,10
+2024,Uganda,Croatia,10
+2024,Belgium,Poland,10
+2024,Tanzania,Russia,10
+2024,Vietnam,Bosnia and Herzegovina,10
+2024,Turkey,Lebanon,10
+2024,Uganda,Mexico,10
+2024,El Salvador,Canada,10
+2024,Netherlands,France,10
+2024,Guinea,Belgium,10
+2024,China,Bulgaria,10
+2024,Turkey,Libya,10
+2024,Switzerland,Israel,10
+2024,Saudi Arabia,Palestine,10
+2024,Honduras,South Africa,10
+2024,India,Oman,10
+2024,Vietnam,Chile,10
+2024,Guatemala,New Zealand,10
+2024,Togo,Belgium,10
+2024,Costa Rica,Taiwan,10
+2024,Laos,Italy,10
+2024,Brazil,Kuwait,10
+2024,Costa Rica,Spain,10
+2024,Vietnam,Turkey,9
+2024,Burundi,India,9
+2024,Burundi,Sweden,9
+2024,Tanzania,Sweden,9
+2024,Colombia,Dominican Republic,9
+2024,Honduras,Norway,9
+2024,Tanzania,Finland,9
+2024,Brazil,Thailand,9
+2024,Côte d'Ivoire,India,9
+2024,Djibouti,Netherlands,9
+2024,Germany,Bulgaria,9
+2024,Singapore,Japan,9
+2024,Laos,Portugal,9
+2024,Nicaragua,Honduras,9
+2024,Germany,Switzerland,9
+2024,DR Congo,France,9
+2024,Brazil,Philippines,9
+2024,Germany,Ecuador,9
+2024,Germany,Japan,9
+2024,Vietnam,Kuwait,9
+2024,India,Lebanon,9
+2024,Nicaragua,Mexico,9
+2024,Peru,Vietnam,9
+2024,Mexico,Spain,9
+2024,Panama,United States,9
+2024,Costa Rica,Netherlands,9
+2024,Burundi,United States,9
+2024,Djibouti,Saudi Arabia,8
+2024,Ethiopia,Portugal,8
+2024,United States,United Kingdom,8
+2024,Netherlands,Ireland,8
+2024,Vietnam,Ecuador,8
+2024,Indonesia,Saudi Arabia,8
+2024,Vietnam,Hong Kong,8
+2024,Peru,Hong Kong,8
+2024,Colombia,Lebanon,8
+2024,Belgium,Luxembourg,8
+2024,Switzerland,Germany,8
+2024,DR Congo,Poland,8
+2024,United Kingdom,Ireland,8
+2024,United Kingdom,Poland,8
+2024,Belgium,Australia,8
+2024,Honduras,Denmark,8
+2024,Peru,Chile,8
+2024,Tanzania,Lebanon,8
+2024,Vietnam,North Macedonia,8
+2024,Côte d'Ivoire,Burkina Faso,8
+2024,Italy,Czechia,8
+2024,France,Romania,8
+2024,Colombia,Egypt,7
+2024,Papua New Guinea,Singapore,7
+2024,Kenya,Turkey,7
+2024,Guatemala,United Arab Emirates,7
+2024,Uganda,Ukraine,7
+2024,El Salvador,Sweden,7
+2024,DR Congo,India,7
+2024,Burundi,France,7
+2024,Togo,France,7
+2024,Tanzania,Estonia,7
+2024,Costa Rica,Norway,7
+2024,Ethiopia,Finland,7
+2024,Angola,Portugal,7
+2024,India,New Zealand,7
+2024,Nicaragua,Norway,7
+2024,India,Syria,7
+2024,Bolivia,Belgium,7
+2024,Germany,Croatia,7
+2024,Tanzania,Uganda,7
+2024,Rwanda,Japan,7
+2024,Kenya,Romania,7
+2024,Cameroon,Germany,7
+2024,Italy,Slovenia,7
+2024,Rwanda,South Africa,7
+2024,Brazil,Georgia,7
+2024,Indonesia,Romania,7
+2024,India,Taiwan,7
+2024,Uganda,Denmark,7
+2024,Germany,Israel,7
+2024,China,Philippines,7
+2024,Ecuador,Colombia,7
+2024,India,Serbia,7
+2024,Poland,Bulgaria,7
+2024,Uganda,Serbia,7
+2024,Mexico,United Kingdom,7
+2024,Papua New Guinea,Spain,7
+2024,Uganda,Bosnia and Herzegovina,7
+2024,Guatemala,Russia,7
+2024,Indonesia,Greece,7
+2024,Tanzania,United Kingdom,7
+2024,Jamaica,Japan,7
+2024,Italy,Poland,7
+2024,Colombia,Morocco,7
+2024,China,Burkina Faso,7
+2024,Madagascar,France,7
+2024,Spain,Netherlands,6
+2024,Papua New Guinea,Bulgaria,6
+2024,Honduras,Ireland,6
+2024,Belgium,Austria,6
+2024,Peru,Ukraine,6
+2024,Ecuador,Chile,6
+2024,Honduras,Turkey,6
+2024,Bulgaria,Germany,6
+2024,Belgium,Czechia,6
+2024,Belgium,Norway,6
+2024,Congo,France,6
+2024,Kenya,Italy,6
+2024,Brazil,Armenia,6
+2024,Uganda,North Korea,6
+2024,Singapore,United States,6
+2024,Rwanda,Ukraine,6
+2024,India,Finland,6
+2024,Costa Rica,France,6
+2024,Guatemala,Israel,6
+2024,Peru,Ecuador,6
+2024,Italy,Israel,6
+2024,India,Slovakia,6
+2024,Peru,Turkey,6
+2024,India,Austria,6
+2024,Uganda,North Macedonia,6
+2024,Ethiopia,Denmark,6
+2024,Tanzania,Turkey,6
+2024,Papua New Guinea,Tunisia,6
+2024,Congo,India,6
+2024,Peru,Tunisia,6
+2024,Guinea,Ukraine,6
+2024,Nicaragua,Denmark,6
+2024,India,Tunisia,6
+2024,Colombia,Chile,6
+2024,Belgium,Denmark,6
+2024,Mexico,Poland,6
+2024,Kenya,Iran,6
+2024,Guatemala,Saudi Arabia,6
+2024,Burundi,Australia,6
+2024,El Salvador,South Korea,6
+2024,Tanzania,United Arab Emirates,6
+2024,Ethiopia,Hong Kong,6
+2024,Uganda,Tanzania,6
+2024,Germany,Portugal,6
+2024,Kenya,Morocco,6
+2024,Uganda,Albania,6
+2024,Congo,Belgium,6
+2024,Papua New Guinea,Sweden,6
+2024,Côte d'Ivoire,Vietnam,6
+2024,Honduras,Taiwan,6
+2024,Tanzania,New Zealand,6
+2024,Nicaragua,South Korea,6
+2024,Peru,Argentina,6
+2024,Turkey,Algeria,6
+2024,Turkey,Russia,6
+2024,Kenya,Spain,6
+2024,Vietnam,Slovakia,6
+2024,El Salvador,Finland,6
+2024,India,North Macedonia,5
+2024,Colombia,Algeria,5
+2024,Japan,Netherlands,5
+2024,Vietnam,Czechia,5
+2024,Laos,Germany,5
+2024,Costa Rica,South Africa,5
+2024,Mexico,Vietnam,5
+2024,Peru,Austria,5
+2024,Sweden,Germany,5
+2024,Brazil,Macao,5
+2024,China,Australia,5
+2024,United Kingdom,China,5
+2024,Nicaragua,Portugal,5
+2024,Laos,France,5
+2024,El Salvador,Netherlands,5
+2024,El Salvador,France,5
+2024,Sierra Leone,Belgium,5
+2024,Mexico,New Zealand,5
+2024,Nicaragua,Ireland,5
+2024,Ethiopia,Bosnia and Herzegovina,5
+2024,Spain,Austria,5
+2024,India,Japan,5
+2024,Kenya,South Africa,5

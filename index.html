@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Global coffee economy</title>
+<meta name="claude:search" content="An interactive dashboard of the world coffee economy. It opens with key findings and a shaded world map with a year slider since 1960, then shows how producers rose and fell, supply against demand, a map of who sells coffee to whom, and annotated monthly prices. Clicking a country opens its profile. Light ivory background with coffee brown text and gold details.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Who grows, trades and drinks the world's coffee, and how prices have moved since 1960.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band tint">
+  <div class="wrap">
+    <h1 id="headline">The global coffee economy</h1>
+    <ul id="findings" aria-label="Key findings"></ul>
+    <div class="controls">
+      <fieldset id="measures"><legend>Show</legend></fieldset>
+      <label class="slider" for="year"><span>Marketing year <output id="yearlabel" for="year"></output></span><input type="range" id="year"></label>
+      <label for="open">Country profile <select id="open"></select></label>
+    </div>
+    <div class="explore">
+      <figure>
+        <svg id="map" role="img" aria-labelledby="mapcap"></svg>
+        <div id="key" class="legend"></div>
+        <figcaption id="mapcap"></figcaption>
+      </figure>
+      <section aria-labelledby="ranktitle">
+        <h2 id="ranktitle"></h2>
+        <ol id="rank" class="bars"></ol>
+      </section>
+    </div>
+    <details>
+      <summary>View every reported country as a table</summary>
+      <div class="scroll"><table id="countries"></table></div>
+    </details>
+  </div>
+</header>
+<main>
+  <section class="band">
+    <div class="wrap">
+      <h2 id="historytitle"></h2>
+      <p>The five largest producers in the latest marketing year, followed back to 1960/61, in millions of 60 kg bags.</p>
+      <fieldset id="histories"><legend>Show</legend></fieldset>
+      <p class="legend" id="historykey"></p>
+      <svg id="history" class="chart"></svg>
+      <details>
+        <summary>View these figures as a table</summary>
+        <div class="scroll"><table id="historytable"></table></div>
+      </details>
+    </div>
+  </section>
+  <section class="band tint">
+    <div class="wrap">
+      <h2 id="balancetitle"></h2>
+      <p>World production and consumption, in millions of 60 kg bags. The series starts in 2002/03, the first year with USDA figures for the main importing countries. The gap between the two lines does not equal the change in stocks, since recorded exports and imports also differ.</p>
+      <p class="legend" id="balancekey"></p>
+      <svg id="balance" class="chart"></svg>
+      <details>
+        <summary>View these figures as a table</summary>
+        <div class="scroll"><table id="balancetable"></table></div>
+      </details>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2 id="flowtitle"></h2>
+      <p id="flowtext"></p>
+      <div class="controls">
+        <label for="trader">Country <select id="trader"></select></label>
+        <fieldset id="directions"><legend>Direction</legend></fieldset>
+      </div>
+      <div class="explore">
+        <figure>
+          <svg id="flowmap" role="img" aria-labelledby="flowcap"></svg>
+          <figcaption id="flowcap"></figcaption>
+        </figure>
+        <ol id="flowrank" class="bars" aria-label="Largest trade flows"></ol>
+      </div>
+    </div>
+  </section>
+  <section class="band tint">
+    <div class="wrap">
+      <h2 id="pricetitle"></h2>
+      <p id="pricetext"></p>
+      <fieldset id="ranges"><legend>Period</legend></fieldset>
+      <p class="legend" id="pricekey"></p>
+      <svg id="price" class="chart"></svg>
+      <p class="note">Monthly average, US dollars per kilogram, not adjusted for inflation. Numbers refer to the notes below.</p>
+      <ol id="events"></ol>
+      <details>
+        <summary>View yearly averages as a table</summary>
+        <div class="scroll"><table id="prices"></table></div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <h2>Open data sources</h2>
+    <div class="sources">
+      <p><strong>Production, consumption, exports and imports.</strong> U.S. Department of Agriculture, Foreign Agricultural Service, <a href="https://apps.fas.usda.gov/psdonline/app/index.html">Production, Supply and Distribution database</a>, <span id="report"></span>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The latest marketing year is a forecast. Trade covers green beans only, and the start of the marketing year differs among producers. USDA reports the European Union as one market.</p>
+      <p><strong>Prices.</strong> World Bank, <a href="https://www.worldbank.org/en/research/commodity-markets">Commodity Price Data (The Pink Sheet)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The World Bank names the International Coffee Organization among its sources for both coffee series.</p>
+      <p><strong>Trade flows.</strong> CEPII, <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37">BACI database</a>, version <span id="baci"></span>, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab Open Licence 2.0</a>. Gaulier, G. and Zignago, S. (2010), CEPII Working Paper 2010-23. Figures cover calendar years and are converted from tonnes to 60 kg bags. Countries that resell imported beans, such as Germany and Belgium, also appear as sellers.</p>
+      <p><strong>Map.</strong> <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain, through world-atlas. Boundaries are simplified, reflect the present day and imply no position on any territory.</p>
+    </div>
+  </div>
+</footer>
+<dialog id="profile" aria-labelledby="profilename">
+  <button id="close" type="button">Close</button>
+  <h2 id="profilename"></h2>
+  <p id="profiletext"></p>
+  <p class="legend" id="profilekey"></p>
+  <svg id="profilechart" class="chart"></svg>
+  <div id="partners"></div>
+</dialog>
+<div id="tip" hidden></div>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
