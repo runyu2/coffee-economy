@@ -3,8 +3,8 @@
   /* Main palette: Earth Brown #4f1904, Drip Coffee #762c0a, Falling Leaves #a75a38,
      Pale Gold #e7b97f and Bright Ocarina #f0e8da. The deeper gold and the blue are
      supporting colours that keep chart lines easy to tell apart. */
-  --bg: #fdfaf5;
-  --tint: #f0e8da;
+  --bg: #ffffff;
+  --tint: #fdfaf5;
   --ink: #4f1904;
   --soft: #7a5442;
   --grid: #dccdb8;
@@ -19,6 +19,7 @@
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Figtree, system-ui, sans-serif; overflow-x: clip; }
 .band { padding: clamp(28px, 4vw, 60px) max(4vw, 16px); }
+.band + *, footer { border-top: 1px solid #f0e8da; }
 .wrap { max-width: 1240px; margin: auto; }
 .tint { --bg: var(--tint); background: var(--tint); }
 h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.08; font-weight: 800; margin: 0 0 24px; max-width: 22em; text-wrap: balance; }
@@ -64,7 +65,7 @@ figcaption { font-size: 14px; color: var(--soft); margin-top: 8px; }
 
 .bars { list-style: none; padding: 0; margin: 0; }
 .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 4px 0; font-size: 15px; }
-.bars li.on { background: #e2d2b8; }
+.bars li.on { background: #f0e8da; }
 .bars b { font-variant-numeric: tabular-nums; }
 .bars i { grid-column: 1 / -1; height: 6px; border-radius: 0 4px 4px 0; background: var(--accent); }
 .bars .rest i { opacity: .5; }

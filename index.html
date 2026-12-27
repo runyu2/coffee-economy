@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Global coffee economy</title>
-<meta name="claude:search" content="An interactive dashboard of the world coffee economy. It opens with key findings and a shaded world map with a year slider since 1960, then shows how producers rose and fell, supply against demand, a map of who sells coffee to whom, and annotated monthly prices. Clicking a country opens its profile. Light ivory background with coffee brown text and gold details.">
+<meta name="claude:search" content="An interactive dashboard of the world coffee economy. It opens with key findings and a shaded world map with a year slider since 1960, then shows how producers rose and fell, supply against demand, a map of who sells coffee to whom, and annotated monthly prices. Clicking a country opens its profile. White and pale ivory background with coffee brown text and gold details.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Who grows, trades and drinks the world's coffee, and how prices have moved since 1960.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="band tint">
+<header class="band">
   <div class="wrap">
     <h1 id="headline">The global coffee economy</h1>
     <ul id="findings" aria-label="Key findings"></ul>
@@ -38,7 +38,7 @@
   </div>
 </header>
 <main>
-  <section class="band">
+  <section class="band tint">
     <div class="wrap">
       <h2 id="historytitle"></h2>
       <p>The five largest producers in the latest marketing year, followed back to 1960/61, in millions of 60 kg bags.</p>
@@ -51,7 +51,7 @@
       </details>
     </div>
   </section>
-  <section class="band tint">
+  <section class="band">
     <div class="wrap">
       <h2 id="balancetitle"></h2>
       <p>World production and consumption, in millions of 60 kg bags. The series starts in 2002/03, the first year with USDA figures for the main importing countries. The gap between the two lines does not equal the change in stocks, since recorded exports and imports also differ.</p>
@@ -63,7 +63,7 @@
       </details>
     </div>
   </section>
-  <section class="band">
+  <section class="band tint">
     <div class="wrap">
       <h2 id="flowtitle"></h2>
       <p id="flowtext"></p>
@@ -80,7 +80,7 @@
       </div>
     </div>
   </section>
-  <section class="band tint">
+  <section class="band">
     <div class="wrap">
       <h2 id="pricetitle"></h2>
       <p id="pricetext"></p>
@@ -96,7 +96,7 @@
     </div>
   </section>
 </main>
-<footer class="band">
+<footer class="band tint">
   <div class="wrap">
     <h2>Open data sources</h2>
     <div class="sources">
