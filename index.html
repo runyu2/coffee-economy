@@ -11,37 +11,58 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="band">
+<a class="skip" href="#map-section">Skip to the map</a>
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#top">Overview</a>
+    <a href="#map-section">Map</a>
+    <a href="#producers">Producers</a>
+    <a href="#balance-section">Supply and demand</a>
+    <a href="#trade">Trade</a>
+    <a href="#prices-section">Prices</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+<header class="band" id="top">
   <div class="wrap">
     <h1 id="headline">The global coffee economy</h1>
     <ul id="findings" aria-label="Key findings"></ul>
-    <div class="controls">
-      <fieldset id="measures"><legend>Show</legend></fieldset>
-      <label class="slider" for="year"><span>Marketing year <output id="yearlabel" for="year"></output></span><input type="range" id="year"></label>
-      <label for="open">Country profile <select id="open"></select></label>
-    </div>
-    <div class="explore">
-      <figure>
-        <svg id="map" role="img" aria-labelledby="mapcap"></svg>
-        <div id="key" class="legend"></div>
-        <figcaption id="mapcap"></figcaption>
-      </figure>
-      <section aria-labelledby="ranktitle">
-        <h2 id="ranktitle"></h2>
-        <ol id="rank" class="bars"></ol>
-      </section>
-    </div>
-    <details>
-      <summary>View every reported country as a table</summary>
-      <div class="scroll"><table id="countries"></table></div>
-    </details>
+    <p class="note">Underlined words with dots, such as <button type="button" class="term" data-term="bag">60 kg bag</button>, open a short explanation.</p>
   </div>
 </header>
 <main>
-  <section class="band tint">
+  <section class="band tint" id="map-section">
+    <div class="wrap">
+      <h2 id="maptitle"></h2>
+      <p>How much coffee each country accounts for in one <button type="button" class="term" data-term="year">marketing year</button>. Trade figures cover <button type="button" class="term" data-term="green">green coffee</button> only.</p>
+      <p class="prompt">Move the slider to travel back in time, or select a country to see its history.</p>
+      <div class="controls">
+        <fieldset id="measures"><legend>Show</legend></fieldset>
+        <label class="slider" for="year"><span>Marketing year <output id="yearlabel" for="year"></output></span><input type="range" id="year"></label>
+        <label for="open">Country profile <select id="open"></select></label>
+      </div>
+      <div class="explore">
+        <figure>
+          <svg id="map" role="img" aria-labelledby="mapcap"></svg>
+          <div id="key" class="legend"></div>
+          <figcaption id="mapcap"></figcaption>
+        </figure>
+        <section aria-labelledby="ranktitle">
+          <h3 id="ranktitle"></h3>
+          <ol id="rank" class="bars"></ol>
+        </section>
+      </div>
+      <details>
+        <summary>View every reported country as a table</summary>
+        <div class="scroll"><table id="countries"></table></div>
+      </details>
+    </div>
+  </section>
+  <section id="producers" class="band">
     <div class="wrap">
       <h2 id="historytitle"></h2>
-      <p>The five largest producers in the latest marketing year, followed back to 1960/61, in millions of 60 kg bags.</p>
+      <p>The five largest producers in the latest marketing year, followed back to 1960/61, in millions of <button type="button" class="term" data-term="bag">60 kg bags</button>.</p>
+      <p class="prompt">Point at the chart, or tap it, to read the figures for any year.</p>
       <fieldset id="histories"><legend>Show</legend></fieldset>
       <p class="legend" id="historykey"></p>
       <svg id="history" class="chart"></svg>
@@ -51,10 +72,11 @@
       </details>
     </div>
   </section>
-  <section class="band">
+  <section id="balance-section" class="band tint">
     <div class="wrap">
       <h2 id="balancetitle"></h2>
-      <p>World production and consumption, in millions of 60 kg bags. The series starts in 2002/03, the first year with USDA figures for the main importing countries. The gap between the two lines does not equal the change in stocks, since recorded exports and imports also differ.</p>
+      <p>World production and consumption, in millions of <button type="button" class="term" data-term="bag">60 kg bags</button>. The series starts in 2002/03, the first year with USDA figures for the main importing countries. The gap between the two lines does not equal the change in <button type="button" class="term" data-term="stocks">stocks</button>, since recorded exports and imports also differ.</p>
+      <p class="prompt">Compare the two lines: where production is lower, the world drank more coffee than it grew.</p>
       <p class="legend" id="balancekey"></p>
       <svg id="balance" class="chart"></svg>
       <details>
@@ -63,10 +85,11 @@
       </details>
     </div>
   </section>
-  <section class="band tint">
+  <section id="trade" class="band">
     <div class="wrap">
       <h2 id="flowtitle"></h2>
-      <p id="flowtext"></p>
+      <p>Trade in <button type="button" class="term" data-term="green">green coffee</button> between countries during <span id="flowyear"></span>, the latest year in the source, in millions of <button type="button" class="term" data-term="bag">60 kg bags</button>. Resold beans are counted each time they cross a border.</p>
+      <p class="prompt">Select a country on the map or in the list to see who it sells to and buys from.</p>
       <div class="controls">
         <label for="trader">Country <select id="trader"></select></label>
         <fieldset id="directions"><legend>Direction</legend></fieldset>
@@ -80,14 +103,15 @@
       </div>
     </div>
   </section>
-  <section class="band">
+  <section id="prices-section" class="band tint">
     <div class="wrap">
       <h2 id="pricetitle"></h2>
-      <p id="pricetext"></p>
+      <p><span id="pricetext"></span> The two main types are <button type="button" class="term" data-term="arabica">arabica</button> and <button type="button" class="term" data-term="robusta">robusta</button>.</p>
+      <p class="prompt">Point at the chart, or tap it, to read any month. The numbers match the notes below it.</p>
       <fieldset id="ranges"><legend>Period</legend></fieldset>
       <p class="legend" id="pricekey"></p>
       <svg id="price" class="chart"></svg>
-      <p class="note">Monthly average, US dollars per kilogram, not adjusted for inflation. Numbers refer to the notes below.</p>
+      <p class="note">Monthly average, US dollars per kilogram, in <button type="button" class="term" data-term="nominal">nominal terms</button>.</p>
       <ol id="events"></ol>
       <details>
         <summary>View yearly averages as a table</summary>
@@ -96,7 +120,7 @@
     </div>
   </section>
 </main>
-<footer class="band tint">
+<footer id="sources" class="band">
   <div class="wrap">
     <h2>Open data sources</h2>
     <div class="sources">

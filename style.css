@@ -18,19 +18,32 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Figtree, system-ui, sans-serif; overflow-x: clip; }
+html { scroll-padding-top: 48px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 4; padding: 10px 14px; background: var(--ink); color: var(--bg); }
+.skip:focus { top: 8px; }
+nav { position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 1px solid #f0e8da; padding: 0 max(4vw, 16px); }
+nav .wrap { display: flex; gap: 4px 26px; overflow-x: auto; scrollbar-width: none; }
+nav a { flex: none; display: flex; align-items: center; min-height: 48px; text-decoration: none; border-bottom: 3px solid transparent; }
+nav a:hover { border-color: #e7b97f; }
+nav a[aria-current] { font-weight: 600; border-color: var(--accent); }
 .band { padding: clamp(28px, 4vw, 60px) max(4vw, 16px); }
 .band + *, footer { border-top: 1px solid #f0e8da; }
 .wrap { max-width: 1240px; margin: auto; }
 .tint { --bg: var(--tint); background: var(--tint); }
 h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.08; font-weight: 800; margin: 0 0 24px; max-width: 22em; text-wrap: balance; }
 h2 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; font-weight: 800; margin: 0 0 12px; text-wrap: balance; }
-h3 { font-size: 17px; margin: 0 0 8px; }
+h3 { font-size: 19px; margin: 0 0 8px; }
 p { max-width: 72ch; margin: 0 0 14px; }
 a { color: inherit; }
+.prompt { font-weight: 600; color: var(--accent); }
+.term { all: unset; cursor: help; text-decoration: underline dotted; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.term:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
 .note { color: var(--soft); font-size: 14px; }
 
 #findings { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 28px; margin: 0 0 28px; padding: 0; font-size: 15px; line-height: 1.4; }
 #findings b { display: block; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.15; font-weight: 800; margin-bottom: 4px; }
+#findings a { display: inline-block; margin-top: 6px; font-weight: 600; text-underline-offset: 3px; }
 
 .controls { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
 fieldset { border: 0; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -48,6 +61,7 @@ button { cursor: pointer; }
 .slider span { display: block; }
 .slider output { font-weight: 800; }
 .slider input { width: 100%; height: 28px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.chart:focus { outline: none; }
 :is(select, summary, button, .chart, .slider input):focus-visible, fieldset input:focus-visible + span { outline: 3px solid var(--c3); outline-offset: 2px; }
 
 .explore { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 32px; margin-top: 20px; align-items: center; }
@@ -116,5 +130,20 @@ dialog .chart { height: 260px; }
   .explore { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   #findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #events, .sources { columns: 1; }
+}
+/* Larger targets for fingers. */
+@media (pointer: coarse) {
+  .slider input { height: 44px; }
+  :is(.bars button, #findings a) { padding: 8px 0; }
+  .term { padding: 6px 0; margin: -6px 0; }
+}
+@media (max-width: 600px) {
+  nav .wrap { gap: 4px 20px; }
+  .explore figure { margin-inline: -8px; }
+  .explore figure > :not(svg) { margin-inline: 8px; }
+  .controls > label { width: 100%; }
+  .controls > label > select { display: block; width: 100%; margin: 4px 0 0; }
+  .slider { flex-basis: 100%; max-width: none; }
+  fieldset span { padding: 0 13px; }
 }
 @media (max-width: 480px) { #partners { grid-template-columns: minmax(0, 1fr); } }

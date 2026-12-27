@@ -25,6 +25,7 @@
   // The fourth and fifth lines of a chart are dashed, so that no line relies on colour alone.
   const LINES = [["var(--c1)"], ["var(--c2)"], ["var(--c3)"], ["var(--c4)", "7 5"], ["var(--c5)", "7 5"]].map(([color, dash]) => ({ color, dash }));
   const STYLES = { production: LINES[0], consumption: LINES[1], exports: LINES[2], imports: LINES[3] };
+  const MAP_TITLES = { production: "Who grows the world's coffee", consumption: "Who drinks the world's coffee", exports: "Who exports the world's coffee", imports: "Who imports the world's coffee" };
   const RANK_TITLES = { production: "Largest producers", consumption: "Largest consumers", exports: "Largest bean exporters", imports: "Largest bean importers" };
   const EU = "Austria Belgium Bulgaria Croatia Cyprus Czechia Denmark Estonia Finland France Germany Greece Hungary Ireland Italy Latvia Lithuania Luxembourg Malta Netherlands Poland Portugal Romania Slovakia Slovenia Spain Sweden".split(" ");
   const last = years.length - 1;
@@ -42,6 +43,7 @@
     const host = $("profile").open ? $("profile") : document.body;
     if (tip.parentNode !== host) host.append(tip);
     tip.replaceChildren(...content);
+    tip.owner = null;
     tip.hidden = false;
     const { width, height } = tip.getBoundingClientRect();
     tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - width - 8))}px`;
@@ -49,6 +51,55 @@
   };
   const hideTip = () => { tip.hidden = true; };
   addEventListener("scroll", hideTip, { passive: true });
+  // A lifted finger also counts as leaving, so touch readings stay until the next tap or scroll.
+  const leaves = (event) => event.pointerType !== "touch";
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest?.(".chart, .term, svg")) hideTip(); });
+
+  // Plain language explanations for the dotted terms.
+  const TERMS = {
+    bag: ["60 kg bag", "The usual unit of the coffee trade. One million bags equal 60,000 tonnes."],
+    year: ["Marketing year", "A 12 month period built around the harvest, written as 2026/27. Its first month differs among countries, for example July in Brazil and October in Colombia."],
+    green: ["Green coffee", "Beans that have been dried but not yet roasted."],
+    arabica: ["Arabica", "Usually the milder and more expensive of the two main types of coffee."],
+    robusta: ["Robusta", "Usually the stronger and cheaper of the two main types, often used in instant coffee."],
+    stocks: ["Stocks", "Coffee held in storage and carried over from one year to the next."],
+    nominal: ["Nominal terms", "Prices as they were at the time, without adjusting for inflation."],
+  };
+  for (const term of document.querySelectorAll(".term")) {
+    const [name, text] = TERMS[term.dataset.term];
+    term.setAttribute("aria-description", text);
+    const explain = () => {
+      const box = term.getBoundingClientRect();
+      showTip(box.left - 14, box.top, el("div", {}, el("b", { textContent: name })), text);
+      tip.owner = term;
+    };
+    term.addEventListener("pointerenter", explain);
+    term.addEventListener("focus", explain);
+    term.addEventListener("click", explain);
+    term.addEventListener("pointerleave", (e) => { if (leaves(e)) hideTip(); });
+    // Tapping a chart also takes focus from a term, so hide only the term's own explanation.
+    term.addEventListener("blur", () => { if (tip.owner === term) hideTip(); });
+  }
+  addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
+
+  // Mark the section in view in the navigation menu.
+  {
+    const links = [...document.querySelectorAll("nav a")];
+    const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
+    let current = null;
+    const mark = () => {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const i = atEnd ? links.length - 1 : Math.max(0, sections.findLastIndex((s) => s.getBoundingClientRect().top <= 120));
+      if (i === current) return;
+      current = i;
+      links.forEach((a, k) => (k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+      const bar = links[i].parentNode;
+      bar.scrollTo({ left: links[i].offsetLeft - bar.offsetLeft - 40 });
+    };
+    addEventListener("scroll", mark, { passive: true });
+    addEventListener("resize", mark);
+    mark();
+  }
 
   const radios = (box, name, options, current, onPick) => {
     options.forEach(([value, label], i) => {
@@ -84,7 +135,7 @@
       const w = svgNode.clientWidth, h = svgNode.clientHeight;
       if (!options || !w) return;
       const { x, series, format, ends = [], marks = [] } = options;
-      const m = { t: marks.length ? 66 : 14, r: ends.length ? 104 : 14, b: 28, l: 40 };
+      const m = { t: marks.length ? 88 : 14, r: !ends.length ? 14 : w < 480 ? 46 : 104, b: 28, l: 40 };
       sx = d3.scaleLinear([x[0], x.at(-1)], [m.l, w - m.r]);
       sy = d3.scaleLinear([0, d3.max(series, (s) => d3.max(s.values)) || 1], [h - m.b, m.t]).nice(5);
       svg.attr("viewBox", `0 0 ${w} ${h}`).selectAll("*").remove();
@@ -95,8 +146,11 @@
       for (const t of sx.ticks(Math.max(3, Math.min(9, w / 100))).filter(Number.isInteger)) {
         svg.append("text").attr("x", sx(t)).attr("y", h - 6).attr("text-anchor", "middle").text(t);
       }
+      const rows = [-99, -99, -99]; // the last number placed in each row, so that numbers never overlap
       marks.filter((k) => k.x >= x[0]).forEach((k) => {
-        const row = 12 + (k.n % 2) * 26;
+        const free = Math.max(0, rows.findIndex((px) => sx(k.x) - px > 25));
+        rows[free] = sx(k.x);
+        const row = 64 - free * 25;
         const g = svg.append("g").attr("class", "mark");
         g.append("line").attr("x1", sx(k.x)).attr("x2", sx(k.x)).attr("y1", row).attr("y2", h - m.b).attr("stroke-opacity", 0.45);
         g.append("circle").attr("cx", sx(k.x)).attr("cy", row).attr("r", 11);
@@ -109,7 +163,7 @@
           .attr("d", d3.line((_, i) => sx(x[i]), (v) => sy(v)).defined((v) => v !== null)(s.values));
         if (ends.includes(s.name)) {
           svg.append("circle").attr("class", "dot").attr("cx", sx(x.at(-1))).attr("cy", sy(s.values.at(-1))).attr("r", 5).style("fill", s.color);
-          svg.append("text").attr("class", "end").attr("x", w - m.r + 10).attr("y", sy(s.values.at(-1)) + 4).text(`${s.name} ${format(s.values.at(-1))}`);
+          svg.append("text").attr("class", "end").attr("x", w - m.r + 10).attr("y", sy(s.values.at(-1)) + 4).text(w < 480 ? format(s.values.at(-1)) : `${s.name} ${format(s.values.at(-1))}`);
         }
         focus.append("circle").attr("class", "dot").attr("r", 5).style("fill", s.color);
       }
@@ -129,8 +183,8 @@
       showTip(box.left + px, box.top + sy(top), el("div", { textContent: title(index) }), ...series.map((s) =>
         el("div", {}, lineKey(s), el("b", { textContent: s.values[index] === null ? "no data" : format(s.values[index]) }), s.name)));
     };
-    const leave = () => { focus?.attr("display", "none"); hideTip(); };
-    svg.on("pointermove", (e) => read(d3.bisector((d) => d).center(options.x, sx.invert(d3.pointer(e)[0]))))
+    const leave = (e) => { if (leaves(e)) { focus?.attr("display", "none"); hideTip(); } };
+    svg.on("pointermove pointerdown", (e) => read(d3.bisector((d) => d).center(options.x, sx.invert(d3.pointer(e)[0]))))
       .on("pointerleave blur", leave)
       .on("focus", () => { if (svgNode.matches(":focus-visible")) read(options.x.length - 1); })
       .on("keydown", (e) => {
@@ -171,11 +225,11 @@
     const buyer = ranked("imports", last)[0];
     const back = last - 30;
     $("findings").append(...[
-      [`${gap >= 0 ? "+" : "−"}${million(Math.abs(gap))}M bags`, `The ${years[last]} crop is forecast at ${million(total("production"))} million bags against consumption of ${million(total("consumption"))} million.`],
-      [percent(shareOf("production", a) + shareOf("production", b), 0), `of the world's coffee is forecast to come from ${a} and ${b}, compared with an average of ${percent(averageShare(a, back) + averageShare(b, back), 0)} in the five years to ${years[back]}.`],
-      [percent(shareOf("imports", buyer), 0), `of all bean imports are forecast to go to ${buyer === "European Union" ? "the European Union" : buyer}, the largest buying market.`],
-      [`$${latest[1].toFixed(2)} per kg`, `was the average arabica price in ${monthName(latest[0])}, ${change(latest[1], yearAgo[1])} on a year earlier.`],
-    ].map(([figure, text]) => el("li", {}, el("b", { textContent: figure }), text)));
+      [`${gap >= 0 ? "+" : "−"}${million(Math.abs(gap))}M bags`, `The ${years[last]} crop is forecast at ${million(total("production"))} million bags against consumption of ${million(total("consumption"))} million.`, "See supply and demand", "#balance-section"],
+      [percent(shareOf("production", a) + shareOf("production", b), 0), `of the world's coffee is forecast to come from ${a} and ${b}, compared with an average of ${percent(averageShare(a, back) + averageShare(b, back), 0)} in the five years to ${years[back]}.`, "See the producers", "#producers"],
+      [percent(shareOf("imports", buyer), 0), `of all bean imports are forecast to go to ${buyer === "European Union" ? "the European Union" : buyer}, the largest buying market.`, "See the trade routes", "#trade"],
+      [`$${latest[1].toFixed(2)} per kg`, `was the average arabica price in ${monthName(latest[0])}, ${change(latest[1], yearAgo[1])} on a year earlier.`, "See the prices", "#prices-section"],
+    ].map(([figure, text, link, href]) => el("li", {}, el("b", { textContent: figure }), el("div", { textContent: text }), el("a", { href, textContent: link }))));
     $("report").textContent = `${monthName(countries.report)} release`;
     $("baci").textContent = trade.version;
   }
@@ -197,7 +251,10 @@
     if (list[name]?.[state.year]) return name;
     return EU.includes(name) && list["European Union"]?.[state.year] ? "European Union" : null;
   };
-  const shapes = d3.select("#map").attr("viewBox", "0 0 960 440").selectAll("path").data(land.features).join("path").attr("d", path);
+  // Crop the empty ocean at the sides, which matters most on phones.
+  const [[left, top], [right, bottom]] = path.bounds({ type: "FeatureCollection", features: land.features.filter((f) => !["Fiji", "New Zealand"].includes(f.properties.name)) });
+  const frame = [left, top, Math.max(right, path.bounds(land.features.find((f) => f.properties.name === "New Zealand"))[1][0]) - left, bottom - top].map(Math.round).join(" ");
+  const shapes = d3.select("#map").attr("viewBox", frame).selectAll("path").data(land.features).join("path").attr("d", path);
   const highlight = (name) => {
     shapes.classed("on", (f) => name !== null && market(f.properties.name) === name).filter(".on").raise();
     for (const row of $("rank").children) row.classList.toggle("on", name !== null && row.dataset.name === name);
@@ -216,7 +273,7 @@
         el("div", {}, el("b", { textContent: `${million(v, 2)}M bags` }), name),
         el("div", { textContent: `${percent(v / total(measure, year))} of world ${LABELS[measure].toLowerCase()}` }));
     })
-    .on("pointerleave", () => { highlight(null); hideTip(); })
+    .on("pointerleave", (e) => { highlight(null); if (leaves(e)) hideTip(); })
     .on("click", (_, f) => { hideTip(); openProfile(f.properties.name); });
   $("key").append(...["Under 1", "1 to 5", "5 to 10", "10 to 30", "30 or more"].map((label, i) => el("span", {}, swatch(SHADES[i]), label)),
     el("span", {}, swatch(EMPTY), "None reported"));
@@ -236,7 +293,8 @@
     const rest = total(measure, year) - d3.sum(top, (c) => list[c][year]);
     shapes.attr("fill", (f) => { const c = market(f.properties.name); return c ? shade(list[c][year]) : EMPTY; })
       .classed("has", (f) => hasProfile(f.properties.name));
-    $("mapcap").textContent = `${LABELS[measure]} in ${yearLabel(year)}, in millions of 60 kg bags. Select a country to open its profile.`;
+    $("mapcap").textContent = `${LABELS[measure]} in ${yearLabel(year)}, in millions of 60 kg bags.`;
+    $("maptitle").textContent = MAP_TITLES[measure];
     $("ranktitle").textContent = RANK_TITLES[measure];
     fillBars($("rank"), [
       ...top.map((c) => ({ name: c, value: list[c][year], text: percent(list[c][year] / total(measure, year)), open: () => openProfile(c) })),
@@ -287,7 +345,7 @@
     return [f.properties.name, path.centroid(d3.greatest(parts, (p) => path.area(p)))];
   }));
   const flow = { country: "", side: 0 };
-  const flowSvg = d3.select("#flowmap").attr("viewBox", "0 0 960 440");
+  const flowSvg = d3.select("#flowmap").attr("viewBox", frame);
   const flowLand = flowSvg.append("g").selectAll("path").data(land.features).join("path").attr("class", "land").attr("d", path);
   const arcs = flowSvg.append("g");
   const drawFlows = () => {
@@ -304,7 +362,7 @@
     for (const f of shown) {
       arcs.append("path").attr("class", "hit").attr("d", curve(f))
         .on("pointermove", (e) => showTip(e.clientX, e.clientY, el("div", {}, el("b", { textContent: `${million(f[2], 2)}M bags` })), `${f[0]} to ${f[1]}`))
-        .on("pointerleave", hideTip);
+        .on("pointerleave", (e) => { if (leaves(e)) hideTip(); });
       arcs.append("path").attr("class", "arc").attr("d", curve(f)).attr("stroke-width", width(f[2]));
     }
     for (const to of new Set(shown.map((f) => f[1]))) arcs.append("circle").attr("cx", centres.get(to)[0]).attr("cy", centres.get(to)[1]).attr("r", 3.5);
@@ -316,7 +374,7 @@
       ? `${country} ${side ? "bought" : "sold"} ${million(whole)} million bags of green coffee in ${trade.year}`
       : `${trade.flows[0][0]} to ${trade.flows[0][1]} was the largest coffee route in ${trade.year}`;
     $("flowcap").textContent = shown.length
-      ? `The ${shown.length === 1 ? "only flow" : `${shown.length} largest flows`} of green coffee in ${trade.year}${country ? (side ? ` into ${country}` : ` out of ${country}`) : ""}. Wider lines carry more coffee, and each line ends in a dot at the buyer. Select a country to see its own trade.`
+      ? `The ${shown.length === 1 ? "only flow" : `${shown.length} largest flows`} of green coffee in ${trade.year}${country ? (side ? ` into ${country}` : ` out of ${country}`) : ""}. Wider lines carry more coffee, and each line ends in a dot at the buyer.`
       : `No flows above ${trade.flows.at(-1)[2]} thousand bags were recorded in this direction.`;
     fillBars($("flowrank"), list.slice(0, 10).map((f) => ({
       name: country ? f[1 - side] : `${f[0]} to ${f[1]}`, value: f[2], text: `${million(f[2], 2)}M`,
@@ -332,9 +390,9 @@
   const traders = [...new Set(trade.flows.flatMap((f) => [f[0], f[1]]))].sort((a, b) => a.localeCompare(b));
   flowLand
     .on("pointermove", (e, f) => showTip(e.clientX, e.clientY, f.properties.name))
-    .on("pointerleave", hideTip)
+    .on("pointerleave", (e) => { if (leaves(e)) hideTip(); })
     .on("click", (_, f) => { if (traders.includes(f.properties.name)) chooseTrader(f.properties.name); });
-  $("flowtext").textContent = `Bilateral trade in green coffee during ${trade.year}, the latest year in the source, in millions of 60 kg bags. Resold beans are counted each time they cross a border.`;
+  $("flowyear").textContent = trade.year;
 
   // Prices and events ----------------------------------------------------------------------------
   // Written by hand. Dates mark the event, and each note states only what its source reports.
