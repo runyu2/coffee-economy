@@ -1,0 +1,76 @@
+# Refreshes the data every Monday and publishes the site to GitHub Pages.
+# If a source is unavailable or fails a check, its previous figures stay on the site, the other
+# sources are still updated, and the run is marked as failed so that you notice.
+name: Update data and deploy
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # commit refreshed data
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        if: github.event_name != 'push'
+        with:
+          python-version: "3.13"
+
+      - name: Refresh the data
+        id: refresh
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python scripts/build_data.py
+
+      - name: Commit the data if it changed
+        if: github.event_name != 'push'
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "No new figures."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update coffee data"
+            git push
+          fi
+
+      - name: Collect the site files
+        run: |
+          mkdir -p _site/data
+          cp index.html style.css app.js _site/
+          cp -r vendor _site/
+          cp data/data.js _site/data/
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Report a source that could not be updated
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "See the 'Refresh the data' step for the source and the reason."
+          exit 1
